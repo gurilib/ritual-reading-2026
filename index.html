@@ -122,8 +122,11 @@ a.book{flex:0 0 calc((100% - 66px)/4)}
 .is-home .stat .sl{font-size:.82rem}
 .is-home .stat .sv{margin-top:4px;font-size:clamp(1.5rem,5vw,2.2rem)}
 .is-home .stat .sv small{font-size:.85rem}
+.stat .sv{white-space:nowrap}
+.stat .sv small.sx{margin-left:8px;font-size:1.2rem;font-weight:700;color:var(--accent)}
+.is-home .stat .sv small.sx{font-size:1.25rem}
 .home .intro{border-radius:12px;box-shadow:none}
-@media(max-width:560px){.is-home .stats{gap:6px}.is-home .stat{padding:11px 10px;border-radius:12px}.is-home .stat .sl{font-size:.68rem}.is-home .stat .sv{font-size:1.3rem}.is-home .stat .sv small{font-size:.68rem;margin-left:2px}}
+@media(max-width:560px){.is-home .stats{gap:6px}.is-home .stat{padding:11px 10px;border-radius:12px}.is-home .stat .sl{font-size:.68rem}.is-home .stat .sv{font-size:1.3rem}.is-home .stat .sv small{font-size:.68rem;margin-left:2px}.is-home .stat .sv small.sx{font-size:.82rem;margin-left:4px}}
 @media(max-width:760px){.books{display:grid!important;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))!important;gap:10px!important}a.book{flex:none}}
 .home .intro{margin:0 0 24px!important;padding:13px 20px 13px 50px;position:relative;background:color-mix(in srgb,var(--accent) 12%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-left:6px solid var(--accent);border-radius:14px;color:var(--ink)!important;font-size:1rem!important;font-weight:600;line-height:1.6;word-break:keep-all}
 .home .intro::before{content:"📖";position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:1.25rem}
@@ -1850,9 +1853,9 @@ Cold progression 세금 추가부담.잠식적 증세.물가와 소득이 똑 �
     var tot=document.querySelectorAll('.week article').length,books=0;
     ORDER.forEach(function(g){books+=GENS[g].length});
     var st=el('div','stats');
-    [[books,'권','함께 읽은 책'],[ORDER.reduce(function(a,g){return a+MEMBERS[g]},0),'명','총 참여인원'],[tot.toLocaleString('ko-KR'),'개','모인 답변'],[document.querySelectorAll('.week').length*5,'일','함께 읽은 날']].forEach(function(x){
+    [[books,'권','함께 읽은 책'],[ORDER.reduce(function(a,g){return a+MEMBERS[g]},0),'명','총 참여인원'],[tot.toLocaleString('ko-KR'),'개','모인 답변'],[document.querySelectorAll('.week').length,'주','함께 읽은 기간',document.querySelectorAll('.week').length*5+'일']].forEach(function(x){
       var d=el('div','stat');d.appendChild(el('span','sl',x[2]));
-      var v=el('span','sv',String(x[0]));v.appendChild(el('small',null,x[1]));d.appendChild(v);st.appendChild(d)});
+      var v=el('span','sv',String(x[0]));v.appendChild(el('small',null,x[1]));if(x[3]){v.appendChild(el('small','sx',x[3]))}d.appendChild(v);st.appendChild(d)});
     home.appendChild(st);
     ORDER.forEach(function(g){
       var blk=el('section','gen-block'),list=GENS[g];
