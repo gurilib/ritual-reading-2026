@@ -1850,7 +1850,7 @@ Cold progression 세금 추가부담.잠식적 증세.물가와 소득이 똑 �
     var tot=document.querySelectorAll('.week article').length,books=0;
     ORDER.forEach(function(g){books+=GENS[g].length});
     var st=el('div','stats');
-    [[books,'권','함께 읽은 책'],[ORDER.reduce(function(a,g){return a+MEMBERS[g]},0),'명','총 참여인원'],[tot.toLocaleString('ko-KR'),'개','모인 답변'],[(tot/ORDER.reduce(function(a,g){return a+MEMBERS[g]},0)).toFixed(1),'개','1인당 답변']].forEach(function(x){
+    [[books,'권','함께 읽은 책'],[ORDER.reduce(function(a,g){return a+MEMBERS[g]},0),'명','총 참여인원'],[tot.toLocaleString('ko-KR'),'개','모인 답변'],[document.querySelectorAll('.week').length*5,'일','함께 읽은 날']].forEach(function(x){
       var d=el('div','stat');d.appendChild(el('span','sl',x[2]));
       var v=el('span','sv',String(x[0]));v.appendChild(el('small',null,x[1]));d.appendChild(v);st.appendChild(d)});
     home.appendChild(st);
