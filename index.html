@@ -1789,7 +1789,7 @@ Cold progression 세금 추가부담.잠식적 증세.물가와 소득이 똑 �
 
 <div class="empty" id="empty" hidden></div>
 
-<footer>답변이 더해지면 이어서 채워져요.</footer>
+<footer id="ft">답변이 더해지면 이어서 채워져요.</footer>
 </main>
 <script>
 (function(){
@@ -1859,13 +1859,13 @@ Cold progression 세금 추가부담.잠식적 증세.물가와 소득이 똑 �
     panels.forEach(function(p){p.hidden=true});
     cover.hidden=true;hd.classList.remove('has-cover');
     if(s.home){
-      home.hidden=false;nav.hidden=true;crumb.hidden=true;empty.hidden=true;
+      $('ft').hidden=true;home.hidden=false;nav.hidden=true;crumb.hidden=true;empty.hidden=true;
       h1.textContent=TITLE;h1.appendChild(el('span','accent',ACCENT));
       scope.textContent='';
       document.title=TITLE+ACCENT;
       return;
     }
-    home.hidden=true;nav.hidden=false;crumb.hidden=false;
+    $('ft').hidden=false;home.hidden=true;nav.hidden=false;crumb.hidden=false;
     var list=GENS[s.g],book=null;
     if(list.length){book=find(s.g,s.m)||list[0];s.m=book.m}
     gens.textContent='';
