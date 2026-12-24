@@ -129,6 +129,11 @@ a.book{border-radius:9px!important}
 .gen-block h2{flex-wrap:wrap;row-gap:6px}
 .gen-n{margin-left:6px;padding:1px 8px;font-size:.72rem}
 }
+.thanks{margin:56px 0 8px;padding:34px 28px;text-align:center;background:var(--card);border:1px solid var(--hair);border-radius:22px;box-shadow:0 1px 2px rgba(23,33,43,.05),0 8px 24px -12px rgba(23,33,43,.18)}
+.thanks .th-t{margin:0 0 14px;font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--accent)}
+.thanks .th-b{margin:0;font-family:var(--serif);font-size:1.02rem;line-height:2;color:var(--ink);word-break:keep-all}
+.thanks .th-s{margin:18px 0 0;color:var(--muted);font-size:.9rem;font-weight:600;letter-spacing:.04em}
+@media(max-width:560px){.thanks{padding:26px 18px}.thanks .th-b{font-size:.95rem}}
 </style>
 </head>
 <body>
@@ -1789,6 +1794,11 @@ Cold progression 세금 추가부담.잠식적 증세.물가와 소득이 똑 �
 
 <div class="empty" id="empty" hidden></div>
 
+<aside class="thanks" id="thanks" hidden>
+  <p class="th-t">2026년, 책과 함께한 모든 분께</p>
+  <p class="th-b">한 해 동안 책을 펼치고, 문장을 고르고, 마음을 한 줄로 남겨 주셔서 감사합니다.<br>교문방정환도서관과 리추얼 독서로 차곡차곡 쌓아 온 독서 습관을 진심으로 응원합니다.<br>여러분이 남긴 문장과 단상이 이 도서관의 가장 소중한 기록입니다.</p>
+  <p class="th-s">교문방정환도서관</p>
+</aside>
 <footer id="ft">답변이 더해지면 이어서 채워져요.</footer>
 </main>
 <script>
@@ -1859,13 +1869,13 @@ Cold progression 세금 추가부담.잠식적 증세.물가와 소득이 똑 �
     panels.forEach(function(p){p.hidden=true});
     cover.hidden=true;hd.classList.remove('has-cover');
     if(s.home){
-      $('ft').hidden=true;home.hidden=false;nav.hidden=true;crumb.hidden=true;empty.hidden=true;
+      $('ft').hidden=true;$('thanks').hidden=false;home.hidden=false;nav.hidden=true;crumb.hidden=true;empty.hidden=true;
       h1.textContent=TITLE;h1.appendChild(el('span','accent',ACCENT));
       scope.textContent='';
       document.title=TITLE+ACCENT;
       return;
     }
-    $('ft').hidden=false;home.hidden=true;nav.hidden=false;crumb.hidden=false;
+    $('ft').hidden=false;$('thanks').hidden=true;home.hidden=true;nav.hidden=false;crumb.hidden=false;
     var list=GENS[s.g],book=null;
     if(list.length){book=find(s.g,s.m)||list[0];s.m=book.m}
     gens.textContent='';
