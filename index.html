@@ -112,9 +112,15 @@ a.book{min-height:0!important;padding:0!important;overflow:hidden;border-radius:
 .book .ct{margin-top:8px!important}
 a.book:hover{transform:translateY(-5px)!important;box-shadow:0 18px 34px -14px rgba(23,33,43,.45)}
 @media(max-width:560px){header.has-cover{gap:16px}header .cover{width:92px}}
-.home .intro{margin:0 0 28px!important;padding:18px 22px 18px 58px;position:relative;background:color-mix(in srgb,var(--accent) 12%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-left:6px solid var(--accent);border-radius:14px;color:var(--ink)!important;font-size:1.12rem!important;font-weight:700;line-height:1.65;word-break:keep-all}
-.home .intro::before{content:"📖";position:absolute;left:20px;top:50%;transform:translateY(-50%);font-size:1.6rem}
-@media(max-width:560px){.home .intro{padding:14px 16px 14px 48px;font-size:1rem!important}.home .intro::before{left:14px;font-size:1.35rem}}
+.is-home main{max-width:920px}
+.is-home header{margin-bottom:32px}
+.books{display:flex!important;flex-wrap:wrap;justify-content:center;gap:22px!important}
+a.book{flex:0 0 calc((100% - 66px)/4)}
+.gen-block h2{justify-content:center;text-align:center;margin-bottom:18px}
+@media(max-width:760px){.books{display:grid!important;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))!important;gap:10px!important}a.book{flex:none}}
+.home .intro{margin:0 0 24px!important;padding:13px 20px 13px 50px;position:relative;background:color-mix(in srgb,var(--accent) 12%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-left:6px solid var(--accent);border-radius:14px;color:var(--ink)!important;font-size:1rem!important;font-weight:600;line-height:1.6;word-break:keep-all}
+.home .intro::before{content:"📖";position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:1.25rem}
+@media(max-width:560px){.home .intro{padding:11px 14px 11px 42px;font-size:.92rem!important}.home .intro::before{left:12px;font-size:1.1rem}}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 44px}
 .stat{padding:20px 22px;background:var(--card);border:1px solid var(--hair);border-radius:16px}
 .stat .sl{display:block;color:var(--muted);font-size:.88rem;font-weight:600}
@@ -1871,13 +1877,13 @@ Cold progression 세금 추가부담.잠식적 증세.물가와 소득이 똑 �
     panels.forEach(function(p){p.hidden=true});
     cover.hidden=true;hd.classList.remove('has-cover');
     if(s.home){
-      $('ft').hidden=true;$('thanks').hidden=false;home.hidden=false;nav.hidden=true;crumb.hidden=true;empty.hidden=true;
+      document.body.classList.add('is-home');$('ft').hidden=true;$('thanks').hidden=false;home.hidden=false;nav.hidden=true;crumb.hidden=true;empty.hidden=true;
       h1.textContent=TITLE;h1.appendChild(el('span','accent',ACCENT));
       scope.textContent='';
       document.title=TITLE+ACCENT;
       return;
     }
-    $('ft').hidden=false;$('thanks').hidden=true;home.hidden=true;nav.hidden=false;crumb.hidden=false;
+    document.body.classList.remove('is-home');$('ft').hidden=false;$('thanks').hidden=true;home.hidden=true;nav.hidden=false;crumb.hidden=false;
     var list=GENS[s.g],book=null;
     if(list.length){book=find(s.g,s.m)||list[0];s.m=book.m}
     gens.textContent='';
